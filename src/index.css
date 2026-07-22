@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+@layer base {
+  body {
+    background-color: #FDF8FA;
+    color: #2D1B2E;
+    @apply font-sans antialiased selection:bg-ai-pink/20 overflow-x-hidden;
+  }
+  
+  ::selection {
+    color: #2D1B2E;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold;
+    color: #2D1B2E;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/60 backdrop-blur-xl border border-white/80 shadow-glass;
+  }
+  
+  .glass-card {
+    @apply bg-white/50 backdrop-blur-lg border border-white/70 shadow-glass rounded-3xl transition-all duration-300;
+  }
+  
+  .glass-card:hover {
+    @apply shadow-glass-hover border-white/90 bg-white/70 translate-y-[-4px];
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-ai-pink via-ai-purple to-ai-peach;
+  }
+}
+
+/* Aesthetic glowing orbs */
+.bg-ambient-1 {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, rgba(244, 114, 182, 0.12) 0%, rgba(253, 248, 250, 0) 70%);
+  z-index: -1;
+  border-radius: 50%;
+}
+
+.bg-ambient-2 {
+  position: absolute;
+  bottom: -10%;
+  right: -10%;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, rgba(192, 132, 252, 0.12) 0%, rgba(253, 248, 250, 0) 70%);
+  z-index: -1;
+  border-radius: 50%;
+}
